@@ -1,7 +1,11 @@
 #include <iostream>
 #include <string>
+#include<Windows.h>
+#include<time.h>
 
 using namespace std;
+
+int getCurrentYear();
 
 class Book
 {
@@ -29,14 +33,15 @@ public:
 
     Book()
     {
-        title = "Mertvie dyshi";
-        author = "Nikolay Gogol";
-        year = 1960;
+        title = "Unknown";
+        author = "Unknown";
+        year = 0;
     }
 
     bool isOld()
     {
-        if (year <= 1975)
+        int currentYear = getCurrentYear();
+        if (currentYear - 50 >= year)
         {
             cout << "Book is older(((" << endl;
             return true;
@@ -81,4 +86,11 @@ int main()
     book3.isOld();
 
     return 0;
+}
+
+int getCurrentYear()
+{
+    SYSTEMTIME tm;
+    GetLocalTime(&tm);
+    return tm.wYear;
 }
